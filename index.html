@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine</title>
+    <style>
+        body { background-color: #ffdae0; text-align: center; font-family: sans-serif; padding-top: 50px; }
+        img { width: 250px; border-radius: 20px; }
+        h1 { color: #e91e63; }
+        
+        /* Styl pro tlačítka */
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { 
+            background-color: #f44336; 
+            color: white; 
+            position: absolute; /* Zásadní pro pohyb */
+            top: 400px;
+            left: 55%;
+        }
+    </style>
+</head>
+<body>
+
+    <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHdiZXd6ZWoxM3MzZWQ2MDExdGR5a2dyaXJqNncxcWNvOGtidDV6YSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3orieTfp1MeFLiBQR2/giphy.gif">
+    <h1 id="headline">Will you be my Valentine? ❤️</h1>
+
+    <button id="yesBtn" class="btn" onclick="celebrate()">YES</button>
+    <button id="noBtn" class="btn" onmouseover="moveBtn()" onclick="moveBtn()">NO</button>
+
+    <script>
+        let count = 0;
+
+        function moveBtn() {
+            count++;
+            const btn = document.getElementById('noBtn');
+            const gif = document.getElementById('mainGif');
+            const head = document.getElementById('headline');
+
+            // Změna na 3. GIF (Please) po 2 pokusech
+            if (count >= 2) {
+                gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHdiZXd6ZWoxM3MzZWQ2MDExdGR5a2dyaXJqNncxcWNvOGtidDV6YSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/43wR1f8QU9KApWKjYt/giphy.gif";
+                head.innerText = "Please 🥺";
+            }
+
+            // Náhodný skok po celé obrazovce
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <div style="margin-top: 50px;">
+                    <img src="https://media.discordapp.net/attachments/919187920181665842/1469403894260961526/Navrh_bez_nazvu.gif?ex=69878884&is=69863704&hm=1f7e47c527dab21b9e1eff93aa08373ad985d6d683fed3a51f630e3ab9ab1811&=">
+                    <h1>YAY!!! ❤️ THANK YOU SO MUCH</h1>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
